@@ -34,7 +34,7 @@ import {
 } from "./symptomOptions";
 import { buildSymptomHistories, buildTimeline, type SymptomHistoryPoint } from "./timeline";
 import { dayKey, monthGrid } from "./calendar";
-import { DeviceStt, deviceSttReady, pcm16Base64, usesPhoneStt, Whisper } from "./phoneStt";
+import { DeviceStt, deviceSttReady, pcm16Base64, usesPhoneStt, Whisper, within } from "./phoneStt";
 import { dangerHints } from "./intake/dangerHints";
 import { extractIntake } from "./intake/extractor";
 import { rememberVoice } from "./visit/homeVoice";
@@ -424,12 +424,13 @@ export default function App() {
       setTurboChecking(false);
       if (usesPhoneStt && await deviceSttReady()) {
         try {
-          await DeviceStt.start();
+          await within(DeviceStt.start());
           deviceSessionRef.current = await DeviceStt.addListener("caption", (event) => {
             // Captions are only shown while recording; they are never saved as the record.
             if (deviceSessionRef.current) setTranscript(event.text);
           });
         } catch {
+          void DeviceStt.stop().catch(() => undefined); // a start that answers late must not keep listening
           deviceSessionRef.current = null; // fall back to the small model and turbo
         }
       }
