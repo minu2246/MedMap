@@ -117,3 +117,10 @@ describe("words before 없어요 and a denied change", () => {
     expect(read("기침은 원래 가끔 하는데 이번에 특별히 심해진 건 아니에요.", "기침")?.severity ?? null).toBeNull();
   });
 });
+
+describe("a sentence ending without a full stop", () => {
+  // whisper large-v3 drops the full stops (2026-12-09): the next sentence's "조금" is not the sore throat's.
+  it("목도 아픈 것도 많이 좋아졌어요 처음에는 조금만 했는데", () => {
+    expect(read("목도 아픈 것도 많이 좋아졌어요 처음에는 조금만 했는데 어제부터 기침이 더 심해졌어요", "인후통")?.severity ?? null).toBeNull();
+  });
+});

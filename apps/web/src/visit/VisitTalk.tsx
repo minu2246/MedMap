@@ -106,7 +106,8 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
   // way when checked every 5 s after the first 20 s. One write at a time on AHEAD_THREADS, so the live captions keep up
   // (2026-12-04: 4 threads and every finished stretch slowed everything and nothing was reused).
   const written = new Map<string, Promise<string>>();
-  let checkedAt = 20 * 16_000;
+  // PC (2026-12-09): the GPU writes a run in about 0.2 s, so it checks from the start and every 2 s.
+  let checkedAt = (usesPhoneStt ? 20 : 2) * 16_000;
   let writing = false;
   async function writeAhead(segments: Array<[number, number]>) {
     writing = true;
@@ -116,8 +117,11 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       const runs = speakerRuns(built.speakers, built.ranges.map(([start, end]) => audio.subarray(start, end)));
       for (const run of runs.slice(0, -1)) { // the last run may go on
         const key = runKey(run.items.map((item) => built.ranges[item]));
-        if (run.speaker !== "patient" || written.has(key)) continue;
-        const text = Whisper.transcribe({ pcm16: pcm16Base64([run.samples]), threads: AHEAD_THREADS, background: true }).then((result) => tidyCaption(result.transcript));
+        // The phone writes the patient's runs only (the doctor's go to the Zipformer at the end); the PC writes all.
+        if ((usesPhoneStt && run.speaker !== "patient") || written.has(key)) continue;
+        const text = usesPhoneStt
+          ? Whisper.transcribe({ pcm16: pcm16Base64([run.samples]), threads: AHEAD_THREADS, background: true }).then((result) => tidyCaption(result.transcript))
+          : toText(run.samples, false, false);
         written.set(key, text);
         await text.catch(() => written.delete(key));
       }
@@ -155,8 +159,8 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       pushing = vad.push(chunk).then(() => {
         const segments = vad.segments(total);
         ask(segments, segments.length - 1); // the last piece may still be going on
-        if (usesPhoneStt && !writing && total >= checkedAt) {
-          checkedAt = total + 5 * 16_000;
+        if (!writing && total >= checkedAt) {
+          checkedAt = total + (usesPhoneStt ? 5 : 2) * 16_000;
           void writeAhead(segments.slice(0, -1));
         }
       });
@@ -217,7 +221,7 @@ async function toText(samples: Float32Array, quick: boolean, trim = true): Promi
   }
   const form = new FormData();
   form.append("file", encodeMonoWav([samples], 16_000), "utterance.wav");
-  const response = await fetch("/v1/stt/transcribe", { method: "POST", body: form });
+  const response = await fetch(`/v1/stt/transcribe${quick ? "?quick=true" : ""}`, { method: "POST", body: form });
   const data = await response.json();
   if (!response.ok) throw new Error(data.detail ?? "음성 변환 실패");
   return String(data.transcript ?? "").trim();
@@ -461,6 +465,8 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   // the screen used before was far off what was said). Each finished segment keeps who was speaking when it came.
   const device = useRef<{ remove: () => Promise<void> } | null>(null);
   const [captions, setCaptions] = useState<Array<{ speaker: LiveSpeaker; text: string }>>([]);
+  // PC: the sentence still being said (no built-in recognizer there).
+  const [partial, setPartial] = useState<{ speaker: LiveSpeaker; text: string } | null>(null);
   const redraw = useRef<number | null>(null);
   // Everything heard, sample then talk, kept in memory until the final pass (and on the phone only with KEEP_AUDIO).
   const rawAudio = useRef<Float32Array[][]>([]);
@@ -597,6 +603,28 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
         device.current = null; // the small whisper model captions instead
       }
     }
+    if (!usesPhoneStt) {
+      // PC (2026-12-09): no built-in recognizer, so the sentence still being said is written again every 0.5 s on the
+      // GPU (about 0.12 s each, local-cache/visit-scenarios) and shown under the finished ones. Its speaker is the
+      // voice heard there so far, "확인 중" until there is one.
+      let asking = false;
+      redraw.current = window.setInterval(() => {
+        const samples = splitter.current();
+        if (!samples) return setPartial(null);
+        if (asking) return;
+        asking = true;
+        const count = utterances.current.length;
+        void toText(samples, true, false)
+          .then((text) => {
+            const talk = tracker.current;
+            const speaker = talk ? talk.speakerAt(Math.max(0, talk.heardLength() - 8_000)) : "unsure";
+            // Near-silence comes back as "2.3.2." and the like: a caption with no Korean is not shown.
+            if (utterances.current.length === count && capture.current && /[가-힣]/.test(text)) setPartial({ speaker, text });
+          })
+          .catch(() => undefined)
+          .finally(() => { asking = false; });
+      }, 500);
+    }
     try {
       await startCapture((chunk) => {
         tracker.current?.push(chunk);
@@ -627,6 +655,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   function handle({ start, samples }: { start: number; samples: Float32Array }) {
     const item: Utterance = { start, samples, voice: null, live: "unsure", caption: "" };
     utterances.current.push(item);
+    setPartial(null);
     waiting.current += 1;
     queue.current = queue.current.then(async () => {
       if (tracker.current) {
@@ -636,7 +665,8 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
         item.live = liveSpeaker(item.voice, samples, patientSample.current!);
       }
       setLive([...utterances.current]);
-      if (!device.current && waiting.current <= 2) item.caption = await toText(samples, true).catch(() => "");
+      // PC: the accurate pass for a finished utterance takes about 0.2 s on the GPU, so the caption uses it.
+      if (!device.current && waiting.current <= 2) item.caption = await toText(samples, usesPhoneStt).catch(() => "");
       waiting.current -= 1;
       setLive([...utterances.current]);
     });
@@ -675,7 +705,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       setMessage(`대화를 정확하게 다시 글로 바꾸는 중 (${index + 1}/${runs.length})`);
       const captions = whole ? "" : run.items.map((item) => all[item].caption).join(" ");
       const turbo = () => toText(run.samples, false, !whole);
-      const ahead = run.speaker === "patient" ? whole?.written(run.items) : undefined;
+      const ahead = run.speaker === "patient" || !usesPhoneStt ? whole?.written(run.items) : undefined;
       const text = ahead
         ? ahead.catch(turbo)
         : zipformer && run.speaker === "doctor"
@@ -725,9 +755,17 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     if (shown?.id === id) setShown(null);
   }
 
+  // PC (2026-12-09): the voice in the middle of the utterance, asked again on every redraw (the last piece's voice was
+  // one utterance behind, so every line took the speaker of the one before).
+  const speakerOfLine = (item: Utterance): LiveSpeaker => {
+    const talk = tracker.current;
+    if (usesPhoneStt || !talk) return item.live;
+    const at = Math.round(item.start * 16_000 + item.samples.length / 2);
+    return talk.speakerAt(at);
+  };
   const shownLive = device.current || captions.length > 0
     ? captions
-    : live.map((item) => ({ speaker: item.live, text: item.caption }));
+    : [...live.map((item) => ({ speaker: speakerOfLine(item), text: item.caption })), ...(partial?.text ? [partial] : [])];
   // Speech heard but no words came (the phone's recognizer went silent, 2026-12-06): say so instead of rows of "…".
   const noCaptions = phase === "recording" && live.length >= 3 && shownLive.every((line) => !line.text);
 

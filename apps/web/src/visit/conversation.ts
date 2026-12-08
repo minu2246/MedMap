@@ -40,6 +40,11 @@ export class UtteranceSplitter {
     return done;
   }
 
+  /** The utterance still being said, for its caption on the PC (2026-12-09); null between utterances. */
+  current(): Float32Array | null {
+    return this.speaking && this.spoken >= 3 ? this.cut(this.frames.length).samples : null;
+  }
+
   /** The utterance still open when recording stops. */
   flush(): Array<{ start: number; samples: Float32Array }> {
     const last = this.speaking && this.spoken >= 3 ? [this.cut(this.frames.length)] : [];

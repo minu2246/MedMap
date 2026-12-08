@@ -1686,13 +1686,15 @@ function severityForSymptom(text: string, start: number, end: number, symptomPos
     // A score often comes in the next sentence ("아팠어요 아픈 정도는 8"), so only a full stop separates,
     // unless the score names what it rates ("아파요. 아픈 정도는 7점": turbo adds the full stop).
     // Also a sentence that opens with how bad it is: "배가 아파요. 참기 힘들 정도예요", "... 처음엔 7점이었는데".
-    const stops = between.split(/[.!?。]/);
+    // A sentence ending with no full stop counts as one (STT large-v3 drops them: "심해졌어요 밤에 잠을 못 잘 정도예요",
+    // 2026-12-09). Only 요/죠/니다: a word ending in 다 also sits inside a sentence ("어제보다 더 심해요").
+    const stops = between.split(/[.!?。]|(?<=[가-힣](?:요|죠|니다))\s+/);
     const opensNext = stops.length === 2
       && fullmatch(String.raw`\s*(?:처음(?:엔|에는)?|아까는?)?\s*`, stops[stops.length - 1])
       && !fullmatch("아주|매우|너무|많이|조금|약간", found.text);
     const refersBack = found.start >= end
       && (matchStart("(?:고통|통증|아픈|아픔|강도)", found.text) || opensNext);
-    if (/[.!?。]/.test(between) && !refersBack) continue;
+    if (stops.length > 1 && !refersBack) continue;
     candidates.push(found);
   }
   if (!candidates.length) return null;
