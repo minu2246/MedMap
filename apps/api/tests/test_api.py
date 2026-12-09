@@ -101,3 +101,18 @@ def test_quick_caption_is_passed_to_the_service(monkeypatch) -> None:
     for query in ("?quick=true", ""):
         client.post(f"/v1/stt/transcribe{query}", files={"file": ("a.wav", b"fake audio", "audio/wav")})
     assert seen == [True, False]
+
+
+def test_accurate_model_writes_only_finished_sentences(monkeypatch):
+    from app.services.stt_service import FasterWhisperService, Transcription
+
+    service = FasterWhisperService(accurate_model="TeamUNIVA/qwen3_asr_1.7b_ko")
+    monkeypatch.setattr(service, "_transcribe_accurate", lambda audio: Transcription(text="accurate"))
+    monkeypatch.setattr(service, "_get_model", lambda: (_ for _ in ()).throw(AssertionError("turbo")))
+    assert service.transcribe(b"x", "audio/wav").text == "accurate"
+    try:
+        service.transcribe(b"x", "audio/wav", quick=True)
+    except AssertionError as error:
+        assert str(error) == "turbo"  # captions stay on turbo
+    else:
+        raise AssertionError("quick went to the accurate model")

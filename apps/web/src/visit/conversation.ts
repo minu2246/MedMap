@@ -59,7 +59,11 @@ export class UtteranceSplitter {
     this.recent.push(level);
     if (this.recent.length > 300) this.recent.shift();
     const quiet = [...this.recent].sort((a, b) => a - b)[Math.floor(this.recent.length * 0.2)] ?? 0;
-    const loud = level >= Math.max(0.01, quiet * 2.5);
+    // 1.3 times the room, not 2.5 (2026-12-09): at 2.5 a quiet doctor fell under the bar and the live captions lost
+    // 34% of the speech, whole questions included ("약 알레르기는 없으세요?"). Live captions on the 7 role-play
+    // recordings (PC, Qwen, local-cache/visit-scenarios/live_split_eval.py): 25.3% -> 7.0% character errors, with
+    // crowd noise 51.0% -> 10.8%, pink noise 48.4% -> 10.3%.
+    const loud = level >= Math.max(0.01, quiet * 1.3);
     this.framesSeen += 1;
     this.frames.push(frame);
     if (!this.speaking) {

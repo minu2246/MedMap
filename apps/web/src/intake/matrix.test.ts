@@ -124,3 +124,16 @@ describe("a sentence ending without a full stop", () => {
     expect(read("목도 아픈 것도 많이 좋아졌어요 처음에는 조금만 했는데 어제부터 기침이 더 심해졌어요", "인후통")?.severity ?? null).toBeNull();
   });
 });
+
+describe("진료 대화 as the PC's Qwen3-ASR writes it (2026-12-09)", () => {
+  it("식은 땀, spaced", () => {
+    expect(read("식은 땀이 조금 났고 숨도 약간 차요.", "식은땀")?.severity).toBe("경미함");
+    expect(read("식은 땀이 조금 났고 숨도 약간 차요.", "땀 과다")).toBeUndefined();
+  });
+  it("조금 괜찮아지는 is better, not a degree", () => {
+    expect(read("밝은 곳이 있으면 머리가 더 아파요 조용하고 어두운 곳에서는 조금 괜찮아지는 것 같아요.", "두통")?.severity ?? null).toBeNull();
+  });
+  it("지금 좀 더 심해져서 7점 is the score now", () => {
+    expect(read("가슴이 아파요. 처음에는 한 4점 정도였는데 지금 좀 더 심해져서 7점 정도예요.", "흉통")?.severity).toBe("4/10점 → 7/10점");
+  });
+});
