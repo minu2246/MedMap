@@ -1,0 +1,946 @@
+{
+  "source": "minu2246/MedMap main 9df6ca671907b6d279522cd3d1c8ab18735b18a5",
+  "cases": 30,
+  "required_hits": 28,
+  "required_total": 36,
+  "rows": [
+    {
+      "id": "P01",
+      "text": "��������� ��ħ�� ���� ������ ������ ���Ϳ�.",
+      "expected": [
+        [
+          "��ħ",
+          "present"
+        ],
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "��ħ",
+          "present"
+        ],
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "��ħ",
+          "status": "present",
+          "pass": true
+        },
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P02",
+      "text": "���� ���µ� ���� ���������ؿ�.",
+      "expected": [
+        [
+          "�߿�",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "�߿�",
+          "absent"
+        ],
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�߿�",
+          "status": "absent",
+          "pass": true
+        }
+      ],
+      "extra": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P03",
+      "text": "���� ���� �������� ������ �� ���ؿ�.",
+      "expected": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "absent",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P04",
+      "text": "������ �Ʒ��谡 ��� ������ ������ �� ���ؿ�.",
+      "expected": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P05",
+      "text": "����� ���� �� ���� ���� ���� ��������.",
+      "expected": [
+        [
+          "ȣ�����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "ȣ�����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "ȣ�����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P06",
+      "text": "������ ��ħ�� ���ϰ� �ؿ�. ���� �����ƿ�.",
+      "expected": [],
+      "actual": [],
+      "checks": [],
+      "extra": [],
+      "others": [
+        {
+          "person": "����",
+          "symptom": "��ħ",
+          "source_text": "��ħ�� ����"
+        }
+      ],
+      "unrecognized": []
+    },
+    {
+      "id": "P07",
+      "text": "���� ���� �� �����ε� ���� ���� �����.",
+      "expected": [
+        [
+          "�߿�",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "�߿�",
+          "absent"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�߿�",
+          "status": "absent",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P08",
+      "text": "�谡 ������ �ٽ� ����� �߾��. ������ �� ���Ŀ�.",
+      "expected": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "absent",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "not_had": [
+        {
+          "name": "����",
+          "kind": "conditional",
+          "source_text": "�谡 ����"
+        }
+      ],
+      "unrecognized": []
+    },
+    {
+      "id": "P09",
+      "text": "������ �Ӹ��� ���ʹµ� ������ �����ؿ�.",
+      "expected": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "absent",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P10",
+      "text": "���� ������ ������ �� ������ ���ȱ��� ������.",
+      "expected": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [],
+      "checks": [
+        {
+          "name": "����",
+          "status": "present",
+          "pass": false
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": [
+        "���� ������ ������ �� ������"
+      ]
+    },
+    {
+      "id": "P11",
+      "text": "��� ���縦 �� �� �߰� ��ħ���� �� �� �߾��.",
+      "expected": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P12",
+      "text": "��ħ�� �پ��µ� ���� �� �� ���������.",
+      "expected": [
+        [
+          "��ħ",
+          "present"
+        ],
+        [
+          "ȣ�����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "��ħ",
+          "present"
+        ],
+        [
+          "ȣ�����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "��ħ",
+          "status": "present",
+          "pass": true
+        },
+        {
+          "name": "ȣ�����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P13",
+      "text": "�ε巯�Ⱑ �ȿ��� ������ � �������.",
+      "expected": [
+        [
+          "�ε巯��",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�ε巯��",
+          "status": "present",
+          "pass": false
+        }
+      ],
+      "extra": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P14",
+      "text": "�̺������� �԰� �ε巯�Ⱑ �����.",
+      "expected": [
+        [
+          "�ε巯��",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�ε巯��",
+          "status": "present",
+          "pass": false
+        }
+      ],
+      "extra": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P15",
+      "text": "������ ���� ���߾��. ���� ������ �ʾҾ��.",
+      "expected": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "absent",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [
+        {
+          "person": "����",
+          "symptom": "����",
+          "source_text": "����"
+        }
+      ],
+      "unrecognized": []
+    },
+    {
+      "id": "P16",
+      "text": "�������� �������� �������� �����.",
+      "expected": [
+        [
+          "������",
+          "present"
+        ],
+        [
+          "������",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "��������",
+          "present"
+        ],
+        [
+          "������",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "������",
+          "status": "present",
+          "pass": false
+        },
+        {
+          "name": "������",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [
+        [
+          "��������",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P17",
+      "text": "������ �����. ������ħ�� ����ؿ�.",
+      "expected": [
+        [
+          "����",
+          "absent"
+        ],
+        [
+          "��ħ",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "absent"
+        ],
+        [
+          "��ħ",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "absent",
+          "pass": true
+        },
+        {
+          "name": "��ħ",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P18",
+      "text": "�谡 ���� �� ���⵵ �ϰ� �ƴ� �� ���⵵ �ؿ�.",
+      "expected": [
+        [
+          "����",
+          "uncertain"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "uncertain"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "uncertain",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P19",
+      "text": "�����ֺ��� ���� ������ �ξ����.",
+      "expected": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ],
+        [
+          "���� ����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [
+        [
+          "���� ����",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P20",
+      "text": "���� ���� �� �ƴѵ� ������ ����ؿ�.",
+      "expected": [
+        [
+          "ȣ�����",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "ȣ�����",
+          "present"
+        ],
+        [
+          "���� �����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "ȣ�����",
+          "status": "absent",
+          "pass": false
+        }
+      ],
+      "extra": [
+        [
+          "ȣ�����",
+          "present"
+        ],
+        [
+          "���� �����",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P21",
+      "text": "���� �������� �Һ��� �� �� ��������.",
+      "expected": [
+        [
+          "�财��",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "�财��",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�财��",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P22",
+      "text": "���� ħħ�ϰ� �Ӹ��� �����ŷ���.",
+      "expected": [
+        [
+          "�þ� �帲",
+          "present"
+        ],
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "�þ� �̻�",
+          "present"
+        ],
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�þ� �帲",
+          "status": "present",
+          "pass": false
+        },
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [
+        [
+          "�þ� �̻�",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P23",
+      "text": "������ ������ �ǰ��ߴµ� �������ʹ� ���� ����.",
+      "expected": [
+        [
+          "�Ƿ�",
+          "present"
+        ],
+        [
+          "�߿�",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "�Ƿ�",
+          "present"
+        ],
+        [
+          "�߿�",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�Ƿ�",
+          "status": "present",
+          "pass": true
+        },
+        {
+          "name": "�߿�",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P24",
+      "text": "���� ��ó�� �޽��������� ������ �������� �ʾҾ��.",
+      "expected": [
+        [
+          "����",
+          "present"
+        ],
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "�޽�����",
+          "present"
+        ],
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "present",
+          "pass": false
+        },
+        {
+          "name": "����",
+          "status": "absent",
+          "pass": true
+        }
+      ],
+      "extra": [
+        [
+          "�޽�����",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P25",
+      "text": "��ħ�� ������ ���� ������� ������.",
+      "expected": [],
+      "actual": [],
+      "checks": [],
+      "extra": [],
+      "others": [],
+      "not_had": [
+        {
+          "name": "��ħ",
+          "kind": "conditional",
+          "source_text": "��ħ�� ��"
+        }
+      ],
+      "unrecognized": []
+    },
+    {
+      "id": "P26",
+      "text": "������ ������ �������� ������ ������ �����.",
+      "expected": [
+        [
+          "����",
+          "absent"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "absent",
+          "pass": false
+        }
+      ],
+      "extra": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "others": [],
+      "unrecognized": [
+        "������ ������ �����."
+      ]
+    },
+    {
+      "id": "P27",
+      "text": "���� ������ ���� ��ų �� �� ��������.",
+      "expected": [
+        [
+          "������",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "������",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "������",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P28",
+      "text": "�������� ������ �ճ� ������ ���������.",
+      "expected": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P29",
+      "text": "�Ǻο� ���� ������ ������.",
+      "expected": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    },
+    {
+      "id": "P30",
+      "text": "���� ��ħ���� ���� 38.2���̰� �� �� ���߾��.",
+      "expected": [
+        [
+          "�߿�",
+          "present"
+        ],
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "actual": [
+        [
+          "�߿�",
+          "present"
+        ],
+        [
+          "����",
+          "present"
+        ]
+      ],
+      "checks": [
+        {
+          "name": "�߿�",
+          "status": "present",
+          "pass": true
+        },
+        {
+          "name": "����",
+          "status": "present",
+          "pass": true
+        }
+      ],
+      "extra": [],
+      "others": [],
+      "unrecognized": []
+    }
+  ]
+}
