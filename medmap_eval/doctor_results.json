@@ -1,0 +1,548 @@
+{
+  "source": "KYU-SW/Medmap main a26048d87d541ada8af43f165161f22a93dc6fd0",
+  "n": 30,
+  "disease_pass": 30,
+  "disease_stage_pass": 29,
+  "rows": [
+    {
+      "id": "D01",
+      "text": "��������� �ǽɵ˴ϴ�.",
+      "expected": [
+        "MM:PE",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:PE",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 184.1
+    },
+    {
+      "id": "D02",
+      "text": "����������� Ȯ���մϴ�.",
+      "expected": [
+        "MM:PE",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:PE",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 9.4
+    },
+    {
+      "id": "D03",
+      "text": "��������� �����ϰڽ��ϴ�.",
+      "expected": [
+        "MM:PE",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:PE",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 9.6
+    },
+    {
+      "id": "D04",
+      "text": "�ɺ��� ���ɼ��� �����ϰ� �ֽ��ϴ�.",
+      "expected": [
+        "MM:HEART_FAILURE",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:HEART_FAILURE",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 279.4
+    },
+    {
+      "id": "D05",
+      "text": "�ɺ������� �Ǵ��մϴ�.",
+      "expected": [
+        "MM:HEART_FAILURE",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:HEART_FAILURE",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 283.8
+    },
+    {
+      "id": "D06",
+      "text": "�ɺ����� �ƴ� ������ ���ϴ�.",
+      "expected": [
+        "MM:HEART_FAILURE",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:HEART_FAILURE",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": false,
+      "status": "OK",
+      "ms": 279.8
+    },
+    {
+      "id": "D07",
+      "text": "����� �ǽɵſ�.",
+      "expected": [
+        "MM:PNEUMONIA",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:PNEUMONIA",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.6
+    },
+    {
+      "id": "D08",
+      "text": "������� Ȯ���߽��ϴ�.",
+      "expected": [
+        "MM:PNEUMONIA",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:PNEUMONIA",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.5
+    },
+    {
+      "id": "D09",
+      "text": "����� �����մϴ�.",
+      "expected": [
+        "MM:PNEUMONIA",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:PNEUMONIA",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.4
+    },
+    {
+      "id": "D10",
+      "text": "�޼� �ɱٰ���� �ǽɵ˴ϴ�.",
+      "expected": [
+        "MM:MYOCARDIAL_INFARCTION",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:MYOCARDIAL_INFARCTION",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 98.9
+    },
+    {
+      "id": "D11",
+      "text": "�ɱٰ������ Ȯ���ϰڽ��ϴ�.",
+      "expected": [
+        "MM:MYOCARDIAL_INFARCTION",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:MYOCARDIAL_INFARCTION",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 92.0
+    },
+    {
+      "id": "D12",
+      "text": "�ɱٰ���� �ƴ϶�� ���ϴ�.",
+      "expected": [
+        "MM:MYOCARDIAL_INFARCTION",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:MYOCARDIAL_INFARCTION",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 95.4
+    },
+    {
+      "id": "D13",
+      "text": "COPD �޼� ��ȭ�� �ǽ��մϴ�.",
+      "expected": [
+        "MM:COPD_EXACERBATION",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:COPD_EXACERBATION",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 12.8
+    },
+    {
+      "id": "D14",
+      "text": "COPD ��ȭ�� Ȯ���մϴ�.",
+      "expected": [
+        "MM:COPD_EXACERBATION",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:COPD_EXACERBATION",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 11.0
+    },
+    {
+      "id": "D15",
+      "text": "COPD ��ȭ�� �����մϴ�.",
+      "expected": [
+        "MM:COPD_EXACERBATION",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:COPD_EXACERBATION",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 7.4
+    },
+    {
+      "id": "D16",
+      "text": "��2�� �索���� �ǽ��մϴ�.",
+      "expected": [
+        "MM:T2D",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:T2D",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 43.4
+    },
+    {
+      "id": "D17",
+      "text": "��2�� �索������ Ȯ���մϴ�.",
+      "expected": [
+        "MM:T2D",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:T2D",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 43.6
+    },
+    {
+      "id": "D18",
+      "text": "��2�� �索���� �����մϴ�.",
+      "expected": [
+        "MM:T2D",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:T2D",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 45.9
+    },
+    {
+      "id": "D19",
+      "text": "ö���� ������ �ǽɵ˴ϴ�.",
+      "expected": [
+        "MM:IRON_DEFICIENCY_ANEMIA",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:IRON_DEFICIENCY_ANEMIA",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.6
+    },
+    {
+      "id": "D20",
+      "text": "ö���̼� ������ Ȯ���մϴ�.",
+      "expected": [
+        "MM:IRON_DEFICIENCY_ANEMIA",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:IRON_DEFICIENCY_ANEMIA",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.5
+    },
+    {
+      "id": "D21",
+      "text": "ö���̼� ������ �����ϰڽ��ϴ�.",
+      "expected": [
+        "MM:IRON_DEFICIENCY_ANEMIA",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:IRON_DEFICIENCY_ANEMIA",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.2
+    },
+    {
+      "id": "D22",
+      "text": "���߼� ����� �ǽɵ˴ϴ�.",
+      "expected": [
+        "MM:LUNG_CANCER",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:LUNG_CANCER",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.0
+    },
+    {
+      "id": "D23",
+      "text": "������� Ȯ���߽��ϴ�.",
+      "expected": [
+        "MM:LUNG_CANCER",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:LUNG_CANCER",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 0.9
+    },
+    {
+      "id": "D24",
+      "text": "����� �����Ϸ��� �մϴ�.",
+      "expected": [
+        "MM:LUNG_CANCER",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:LUNG_CANCER",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 1.2
+    },
+    {
+      "id": "D25",
+      "text": "ö������ �ǽɵ˴ϴ�.",
+      "expected": [
+        "MM:IRON_DEFICIENCY",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:IRON_DEFICIENCY",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 5.1
+    },
+    {
+      "id": "D26",
+      "text": "ö�������� Ȯ���մϴ�.",
+      "expected": [
+        "MM:IRON_DEFICIENCY",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:IRON_DEFICIENCY",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 4.9
+    },
+    {
+      "id": "D27",
+      "text": "ö������ �����մϴ�.",
+      "expected": [
+        "MM:IRON_DEFICIENCY",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:IRON_DEFICIENCY",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 4.8
+    },
+    {
+      "id": "D28",
+      "text": "���� ��⼺ ����ȯ�� �ǽ��ϰ� �ֽ��ϴ�.",
+      "expected": [
+        "MM:COPD",
+        "�ǽ�"
+      ],
+      "actual": [
+        [
+          "MM:COPD",
+          "�ǽ�"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 14.9
+    },
+    {
+      "id": "D29",
+      "text": "COPD�� Ȯ���߽��ϴ�.",
+      "expected": [
+        "MM:COPD",
+        "Ȯ��"
+      ],
+      "actual": [
+        [
+          "MM:COPD",
+          "Ȯ��"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 13.0
+    },
+    {
+      "id": "D30",
+      "text": "COPD�� �����ҰԿ�.",
+      "expected": [
+        "MM:COPD",
+        "����"
+      ],
+      "actual": [
+        [
+          "MM:COPD",
+          "����"
+        ]
+      ],
+      "disease_ok": true,
+      "stage_ok": true,
+      "status": "OK",
+      "ms": 14.8
+    }
+  ]
+}
