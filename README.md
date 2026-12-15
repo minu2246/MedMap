@@ -3,13 +3,13 @@
 # 🩺 MedMap
 
 <p align="center">
-[![tests](https://github.com/minu2246/MedMap/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/minu2246/MedMap/actions/workflows/test.yml)
-![Python](https://img.shields.io/badge/Python-3.11--3.13-3776AB?logo=python&logoColor=white)
-![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-training-EE4C2C?logo=pytorch&logoColor=white)
-![Android](https://img.shields.io/badge/Android-Capacitor-3DDC84?logo=android&logoColor=white)
+<a href="https://github.com/minu2246/MedMap/actions/workflows/test.yml"><img src="https://github.com/minu2246/MedMap/actions/workflows/test.yml/badge.svg?branch=main" alt="tests" /></a>
+<img src="https://img.shields.io/badge/Python-3.11--3.13-3776AB?logo=python&amp;logoColor=white" alt="Python" />
+<img src="https://img.shields.io/badge/React-19-149ECA?logo=react&amp;logoColor=white" alt="React" />
+<img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&amp;logoColor=white" alt="TypeScript" />
+<img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&amp;logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/PyTorch-training-EE4C2C?logo=pytorch&amp;logoColor=white" alt="PyTorch" />
+<img src="https://img.shields.io/badge/Android-Capacitor-3DDC84?logo=android&amp;logoColor=white" alt="Android" />
 </p>
 
 
