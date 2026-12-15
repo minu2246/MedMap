@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/readme-banner.svg" alt="MEDMAP project banner" width="100%" /></p>
+
 # 🩺 MedMap
 
 [![tests](https://github.com/minu2246/MedMap/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/minu2246/MedMap/actions/workflows/test.yml)
