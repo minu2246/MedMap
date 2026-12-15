@@ -2,7 +2,16 @@
 
 # 🩺 MedMap
 
+<p align="center">
 [![tests](https://github.com/minu2246/MedMap/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/minu2246/MedMap/actions/workflows/test.yml)
+![Python](https://img.shields.io/badge/Python-3.11--3.13-3776AB?logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-training-EE4C2C?logo=pytorch&logoColor=white)
+![Android](https://img.shields.io/badge/Android-Capacitor-3DDC84?logo=android&logoColor=white)
+</p>
+
 
 > **환자의 증상과 그 변화를 기록해, 지금의 진단이 환자 상태를 충분히 설명하는지 다시 확인하게 돕는 진단 안전망 (Diagnostic Safety Net)**
 
